@@ -20,7 +20,7 @@ API_HASH = 'a5ca79ec0e96ee1499a5a59de8790378'
 BOT_TOKEN = '7253584098:AAFk5Z-M1-o2as5yU6S2oMIGs-gZHwofOes'
 ADMIN_ID = [6535960533]
 GROUP_ID = -1003684602
-API_BASE_URL = "https://bhikari-production-bf277.up.railway.app/shopify"
+API_BASE_URL = "https://afuona-2e2060d202b7.herokuapp.com/shopify"
 
 # ---------- CUSTOM EMOJIS (from second file) ----------
 CE = {
@@ -246,12 +246,12 @@ def classify_api_response(response_json):
         return {"Response": api_response, "Price": price, "Gateway": gateway, "Status": "Approved"}
     return {"Response": api_response, "Price": price, "Gateway": gateway, "Status": "Declined"}
 
-async def call_shopify_api(site, cc, proxy_data=None):
+async def call_shopify_api(cc, site, proxy_data=None):
     if not site.startswith(('http://','https://')):
         site = f'https://{site}'
     encoded_site = quote(site, safe='')
     encoded_cc = quote(cc, safe='')
-    url = f'{API_BASE_URL}?site={encoded_site}&cc={encoded_cc}'
+    url = f'{API_BASE_URL}?cc={encoded_cc}&site={encoded_site}'
     if proxy_data:
         proxy_str = f"{proxy_data['ip']}:{proxy_data['port']}"
         if proxy_data.get('username') and proxy_data.get('password'):
@@ -270,7 +270,7 @@ async def call_shopify_api(site, cc, proxy_data=None):
 async def check_card_specific_site(card, site, user_id=None):
     proxy_data = await get_random_proxy(user_id) if user_id else None
     try:
-        data, err = await call_shopify_api(site, card, proxy_data)
+        data, err = await call_shopify_api(card, site, proxy_data)
         if err:
             return {"Response": err, "Price": "-", "Gateway": "-", "Status": "SiteError"}
         return classify_api_response(data)
@@ -286,10 +286,10 @@ async def check_card_with_retry(card, sites, user_id=None, max_retries=3):
         await asyncio.sleep(1)
     return {"Response": "Max retries, site error", "Price": "-", "Gateway": "-", "Status": "Error"}, -1
 
-async def test_single_site(site, test_card="4031630422575208|01|2030|280", user_id=None):
+async def test_single_site(test_card="4031630422575208|01|2030|280, site", user_id=None):
     proxy_data = await get_random_proxy(user_id) if user_id else None
     try:
-        data, err = await call_shopify_api(site, test_card, proxy_data)
+        data, err = await call_shopify_api(test_card, site, proxy_data)
         if err or is_site_error(data.get('Response','')):
             return {"status": "dead", "response": err or data.get('Response',''), "site": site, "price": data.get('Price','-') if data else '-'}
         return {"status": "working", "response": data.get('Response',''), "site": site, "price": data.get('Price','-')}
