@@ -17,10 +17,10 @@ from database import (
 # ---------- CONFIG ----------
 API_ID = 34537108
 API_HASH = 'a5ca79ec0e96ee1499a5a59de8790378'
-BOT_TOKEN = '7253584098:AAFk5Z-M1-o2as5yU6S2oMIGs-gZHwofOes'
+BOT_TOKEN = '7253584098:AAFvZQS7wgzmt1vucH9O1_dHw4-qQ4swZBc'
 ADMIN_ID = [6535960533]
 GROUP_ID = -1003684602
-API_BASE_URL = "https://afuona-2e2060d202b7.herokuapp.com/shopify"
+API_BASE_URL = "https://shopify-api-reverse.up.railway.app/shopify"
 
 # ---------- CUSTOM EMOJIS (from second file) ----------
 CE = {
